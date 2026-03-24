@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal - Modern To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="page-transition" data-page-category="Personal">
+    <button id="theme-toggle" class="theme-btn hover-rotate" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="app-layout">
+        <aside class="sidebar slide-in-left">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-check-double bounce-icon"></i> TaskMaster</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item ">
+                    <i class="fas fa-inbox"></i> All Tasks
+                </a>
+                <div class="nav-section">Categories</div>
+                <a href="personal.html" class="nav-item category-link active" data-color="personal">
+                    <span class="color-dot" style="background:var(--cat-personal)"></span> Personal
+                </a>
+                <a href="work.html" class="nav-item category-link " data-color="work">
+                    <span class="color-dot" style="background:var(--cat-work)"></span> Work
+                </a>
+                <a href="shopping.html" class="nav-item category-link " data-color="shopping">
+                    <span class="color-dot" style="background:var(--cat-shopping)"></span> Shopping
+                </a>
+                <a href="health.html" class="nav-item category-link " data-color="health">
+                    <span class="color-dot" style="background:var(--cat-health)"></span> Health
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="app-container">
+                <header class="animate-fade-in-down">
+                    <h1>Personal Tasks</h1>
+                    <p>Your personal goals and errands.</p>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">0% Completed</p>
+                </header>
+
+                <div class="search-box animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+
+                <form id="todo-form" class="animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off" required>
+                        </div>
+                        <button type="submit" id="add-btn" class="pulse-hover">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="options-row" style='display:none;'>
+                        <select id="category-select" class="custom-select" disabled>
+                            <option value="">Category (Optional)</option>
+                            <option value="Personal" selected>Personal</option>
+                            <option value="Work" >Work</option>
+                            <option value="Shopping" >Shopping</option>
+                            <option value="Health" >Health</option>
+                        </select>
+                        <input type="date" id="due-date-input" class="date-picker" title="Due Date (Optional)">
+                    </div>
+                </form>
+
+                <div class="filters animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <ul id="todo-list" class="animate-fade-in-up" style="animation-delay: 0.4s;">
+                </ul>
+                
+                <div class="stats animate-fade-in-up" style="animation-delay: 0.5s;">
+                    <span id="task-count">0 tasks</span>
+                    <button id="clear-completed" class="hover-shake">Clear Completed</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
